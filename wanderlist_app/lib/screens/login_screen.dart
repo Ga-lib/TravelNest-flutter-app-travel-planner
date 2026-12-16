@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import '../services/auth_service.dart';
 import 'home_screen.dart';
+import 'signup_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -11,12 +13,28 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
+  String? _error;
+
+  void _login() {
+    final error = AuthService.login(
+      _usernameController.text,
+      _passwordController.text,
+    );
+    if (error != null) {
+      setState(() => _error = error);
+      return;
+    }
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const HomeScreen()),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor:
-          const Color.fromARGB(255, 254, 255, 182), // Light pink background
+          const Color.fromARGB(255, 254, 255, 182), // Light yellow background
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -104,20 +122,22 @@ class _LoginScreenState extends State<LoginScreen> {
                 ],
               ),
 
+              if (_error != null) ...[
+                const SizedBox(height: 16),
+                Text(
+                  _error!,
+                  key: const Key('login-error'),
+                  style: const TextStyle(color: Colors.red),
+                ),
+              ],
+
               const SizedBox(height: 40),
 
               // Login Button
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const HomeScreen(),
-                      ),
-                    );
-                  },
+                  onPressed: _login,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color.fromARGB(255, 113, 187, 255),
                     padding: const EdgeInsets.symmetric(vertical: 16),
@@ -143,10 +163,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 width: double.infinity,
                 child: TextButton(
                   onPressed: () {
-                    // Navigate to sign up screen (placeholder)
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Sign up functionality coming soon!'),
+                    setState(() => _error = null);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const SignUpScreen(),
                       ),
                     );
                   },

@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'screens/login_screen.dart';
 
 void main() {
-  runApp(const WanderListApp());
+  runApp(const TravelNestApp());
 }
 
-class WanderListApp extends StatelessWidget {
-  const WanderListApp({super.key});
+class TravelNestApp extends StatelessWidget {
+  const TravelNestApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'WanderList',
+      title: 'TravelNest',
       theme: ThemeData(primarySwatch: Colors.blue, fontFamily: 'Roboto'),
       home: const LoginScreen(),
       debugShowCheckedModeBanner: false,

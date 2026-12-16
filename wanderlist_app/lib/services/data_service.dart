@@ -51,6 +51,10 @@ class DataService {
     _savedPlaces.removeWhere((place) => place.id == placeId);
   }
 
+  static void clearSavedPlaces() {
+    _savedPlaces.clear();
+  }
+
   static Place? getPlaceById(String id) {
     try {
       return _places.firstWhere((place) => place.id == id);

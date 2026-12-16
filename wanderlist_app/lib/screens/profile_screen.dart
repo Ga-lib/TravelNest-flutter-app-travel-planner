@@ -1,9 +1,17 @@
 import 'package:flutter/material.dart';
+import '../services/auth_service.dart';
+import 'faq_screen.dart';
 import 'login_screen.dart';
+import 'settings_screen.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -43,10 +51,10 @@ class ProfileScreen extends StatelessWidget {
                 color: const Color(0xFF81C784),
                 borderRadius: BorderRadius.circular(25),
               ),
-              child: const Center(
+              child: Center(
                 child: Text(
-                  'Elina Clark',
-                  style: TextStyle(
+                  AuthService.currentUser?.fullName ?? 'Traveller',
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
@@ -62,10 +70,14 @@ class ProfileScreen extends StatelessWidget {
               context,
               icon: Icons.settings,
               title: 'Settings',
-              onTap: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Settings coming soon!')),
+              onTap: () async {
+                await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const SettingsScreen()),
                 );
+                // Show a name changed in Settings.
+                if (mounted) setState(() {});
               },
             ),
 
@@ -76,8 +88,9 @@ class ProfileScreen extends StatelessWidget {
               icon: Icons.help_outline,
               title: 'FAQ',
               onTap: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('FAQ coming soon!')),
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const FaqScreen()),
                 );
               },
             ),
@@ -156,6 +169,7 @@ class ProfileScreen extends StatelessWidget {
             TextButton(
               onPressed: () {
                 Navigator.pop(context); // Close dialog
+                AuthService.logout();
                 Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(builder: (context) => const LoginScreen()),

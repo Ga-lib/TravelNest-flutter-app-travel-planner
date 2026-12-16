@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/place.dart';
 import '../services/data_service.dart';
+import '../services/settings_service.dart';
 
 class PlaceDetailsScreen extends StatefulWidget {
   final Place place;
@@ -163,12 +164,14 @@ class _PlaceDetailsScreenState extends State<PlaceDetailsScreen> {
                           title: 'Hours:',
                           content: widget.place.hours,
                         ),
-                        const SizedBox(height: 12),
-                        _buildDetailRow(
-                          icon: Icons.phone,
-                          title: 'Phone:',
-                          content: widget.place.phone,
-                        ),
+                        if (SettingsService.showPhoneNumbers.value) ...[
+                          const SizedBox(height: 12),
+                          _buildDetailRow(
+                            icon: Icons.phone,
+                            title: 'Phone:',
+                            content: widget.place.phone,
+                          ),
+                        ],
                       ],
                     ),
                   ),

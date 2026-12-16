@@ -50,7 +50,7 @@ class _SavedPlacesScreenState extends State<SavedPlacesScreen> {
         ),
       ),
       body: _savedPlaces.isEmpty
-          ? const Center(
+          ? Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

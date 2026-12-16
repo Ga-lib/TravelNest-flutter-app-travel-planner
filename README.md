@@ -1,4 +1,64 @@
-It is a Flutter-based mobile application designed for travel enthusiasts to organize and manage their wanderlust. This repository contains the core application structure, featuring a clean Material Design UI and a modular navigation system starting with a dedicated login experience.
+# TravelNest: Flutter travel planner
+
+[![Flutter tests](https://github.com/Ga-lib/TravelNest-flutter-app-travel-planner/actions/workflows/flutter.yml/badge.svg)](https://github.com/Ga-lib/TravelNest-flutter-app-travel-planner/actions/workflows/flutter.yml)
+
+TravelNest is a Flutter mobile app for people who love to travel. You can browse places, read their details, save favourites, and manage your own account, all with a clean Material Design interface.
+
+## Features
+
+- **Accounts:** sign up with your name, a username and a password, then log in. Wrong or empty details show a clear error.
+- **Search:** find places by name or description from the home screen.
+- **Place details:** address, opening hours, phone number and a description for every place.
+- **Saved places:** save or remove places, and see them all in one list.
+- **Profile:** shows the signed-in user's name, with Settings, FAQ and log out.
+- **Settings:** change your display name, hide or show phone numbers, and clear saved places.
+- **FAQ:** short answers to common questions, in expandable cards.
+
+## Try it
+
+A demo account is ready on first launch: username **demo**, password **travel123**.
+You can also create your own account with **SIGN UP**.
+
+Accounts, settings and saved places stay in memory while the app is open. Nothing is sent to a server.
+
+## Run it
+
+You need the [Flutter SDK](https://docs.flutter.dev/get-started/install).
+
+```bash
+cd wanderlist_app
+flutter pub get
+flutter run          # pick an emulator, a phone or Chrome
+flutter test         # run the unit and widget tests
+```
+
+## Project structure
+
+```
+wanderlist_app/
+├── lib/
+│   ├── main.dart                 app entry point
+│   ├── models/                   Place, AppUser
+│   ├── services/
+│   │   ├── auth_service.dart     sign up, log in, log out, sign-up rules
+│   │   ├── data_service.dart     places, search, saved places
+│   │   └── settings_service.dart app settings (ValueNotifier)
+│   └── screens/                  login, sign up, home, place details,
+│                                 saved places, profile, settings, FAQ
+└── test/                         auth unit tests and widget tests for every flow
+```
+
+## Tests
+
+`flutter test` runs unit tests for the sign-up and login rules, plus widget tests for:
+- logging in, wrong passwords and empty fields
+- signing up, including mismatched passwords
+- opening the FAQ and Settings from the profile, and renaming the user
+- the setting that hides phone numbers
+
+GitHub Actions runs `flutter analyze` and `flutter test` on every push.
+
+## Screenshots
 
 1. Login Page
 
